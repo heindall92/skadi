@@ -122,3 +122,16 @@ tests/                   Suite pytest (49 tests)
 ## Falsos positivos
 
 El escáner evalúa marcadores negativos (`negative_keywords` por tool + lista universal de CLI) **antes** que los positivos: salidas de error/uso, "do not appear to be injectable", "NOT VULNERABLE", ausencia de WAF, transferencias de zona fallidas, etc. no marcan `vulnerable=True`. El análisis de IA aplica además sus propias reglas de FP y solo calcula la puntuación de riesgo sobre los hallazgos reales.
+
+## Instalación desde Git
+
+```bash
+git clone https://github.com/heindall92/skadi.git
+cd skadi
+python3 -m pytest tests/ -q   # 49 tests
+python3 skadi.py --version    # 1.3.0
+```
+
+## Licencia
+
+MIT © 2026 Yoandy Ramirez Delgado (heindall92). Ver el archivo [LICENSE](LICENSE).
