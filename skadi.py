@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-#   ___ _  ___    ___  ___
-#  / __| |/ _ \  / _ \/ __|
-#  \__ \ | (_) | (__/\__ \
-#  |___/_|\___/ \___||___/
+#   _____ __ __ ___    ____  ____
+#  / ___// //_//   |  / __ \\/  _/
+#  \\__ \\/ ,<  / /| | / / / // /
+# ___/ / /| |/ ___ |/ /_/ // /
+#/____/_/ |_/_/  |_/_____/___/
 #
 # SKADI - Multi-Tool Web Vulnerability Scanner
 # Clon moderno de RapidScan + motor de IA (Ollama) + heurística AD (mindmap OCD)
@@ -30,10 +31,11 @@ SUBCOMMANDS = ('scan', 'list-checks', 'version')
 
 BANNER = f"""
 {Colors.BOLD}{Colors.CYAN}
-   ___ _  ___    ___  ___
-  / __| |/ _ \\  / _ \\/ __|
-  \\__ \\ | (_) | (__/\\__ \\
-  |___/_|\\___/ \\___||___/
+   _____ __ __ ___    ____  ____
+  / ___// //_//   |  / __ \\/  _/
+  \\__ \\/ ,<  / /| | / / / // /
+ ___/ / /| |/ ___ |/ /_/ // /
+/____/_/ |_/_/  |_/_____/___/
 {Colors.ENDC}
 {Colors.YELLOW}SKADI v{VERSION} - Multi-Tool Web Vulnerability Scanner{Colors.ENDC}
 {Colors.DARKGREY}Inspirado en RapidScan | Motor IA: Ollama | Heurística: mindmap AD (OCD){Colors.ENDC}
