@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "name": "SKADI Attack Decision Paths",
+    "version": "1.0.0",
+    "adapted_from": "Orange Cyberdefense AD Mindmap v2025.03",
+    "source_url": "https://orange-cyberdefense.github.io/ocd-mindmaps/img/mindmap_ad_dark_classic_2025.03.excalidraw.svg",
+    "methodology": "Arbol de decision guiado por evidencia (estilo mindmap OCD): si se observa X -> probar Y; si Y no aplica -> omitirlo o registrar una observacion. Adaptado de las ramas del mindmap AD a la superficie web/red de SKADI.",
+    "license_note": "El mindmap original es obra de Orange Cyberdefense (https://orange-cyberdefense.github.io/ocd-mindmaps/). SKADI solo adapta la metodologia de decision; el contenido tecnico de los nodos se mapea a las herramientas de SKADI."
+  },
+  "paths": [
+    {
+      "id": "p01_domain_enum",
+      "phase": "recon",
+      "name": "Enumeracion de superficie (dominio)",
+      "source_branch": "No Credentials -> Enumerate LDAP / Zone transfer",
+      "when": {"all": [{"target_is_domain": true}]},
+      "then": {
+        "run": ["dns_zone_transfer", "subdomain_bruteforce"],
+        "reasoning": {
+          "es": "El objetivo es un dominio: ampliar la superficie con transferencia de zona DNS y enumeracion de subdominios (adaptacion de 'Zone transfer' del mindmap).",
+          "en": "Target is a domain: expand the attack surface with DNS zone transfer and subdomain enumeration (adapted from the mindmap's 'Zone transfer' branch)."
+        }
+      },
+      "attck": ["T1590.002", "T1595.002"]
+    },
+    {
+      "id": "p02_services_deep",
+      "phase": "exploitation",
+      "name": "Servicios expuestos -> escaneo profundo",
+      "source_branch": "No Credentials -> Scan network / identify services",
+      "when": {
+        "all": [
+          {"finding": "nmap_ports", "evidence_contains": ["open"]},
+          {"finding": "nmap_ports", "not_evidence_contains": ["0 hosts up"]}
+        ]
+      },
+      "then": {
+        "run": ["nikto_scan", "dir_bruteforce"],
+        "reasoning": {
+          "es": "Hay puertos/servicios abiertos: profundizar con Nikto y enumeracion de directorios (adaptacion de 'Scan network -> identify services' del mindmap).",
+          "en": "Open ports/services found: go deeper with Nikto and directory enumeration (adapted from the mindmap's 'Scan network -> identify services')."
+        }
+      },
+      "attck": ["T1595.002", "T1190"]
+    },
+    {
+      "id": "p03_tls_heartbleed",
+      "phase": "exploitation",
+      "name": "TLS expuesto -> comprobacion de CVE de servicio",
+      "source_branch": "Known vulnerabilities (unauthenticated) -> Eternal Blue MS17-010",
+      "when": {
+        "all": [
+          {"finding": "nmap_ports", "evidence_contains": ["443"]}
+        ]
+      },
+      "then": {
+        "run": ["ssl_heartbleed"],
+        "reasoning": {
+          "es": "HTTPS/443 detectado: verificar vulnerabilidades TLS conocidas sin autenticacion (misma logica que la rama 'Eternal Blue' del mindmap aplicada a Heartbleed).",
+          "en": "HTTPS/443 detected: check known unauthenticated TLS vulnerabilities (same logic as the mindmap's 'Eternal Blue' branch applied to Heartbleed)."
+        }
+      },
+      "attck": ["T1190"]
+    },
+    {
+      "id": "p04_waf_evasion",
+      "phase": "exploitation",
+      "name": "WAF presente -> evitar inyecciones ciegas",
+      "source_branch": "Weak websites / services (defensas)",
+      "when": {
+        "all": [
+          {"finding": "waf_detection", "vulnerable": true},
+          {"finding": "waf_detection", "not_evidence_contains": ["no waf", "error:wafw00f", "wrong version number", "max retries exceeded"]}
+        ]
+      },
+      "then": {
+        "skip": ["xss_check", "sql_injection"],
+        "reasoning": {
+          "es": "Hay WAF: los payloads de inyeccion pueden ser bloqueados, produciendo falsos negativos; verificar manualmente (adaptacion de 'Weak websites / services' del mindmap).",
+          "en": "A WAF is present: injection payloads may be blocked causing false negatives; verify manually (adapted from the mindmap's 'Weak websites / services')."
+        }
+      },
+      "attck": ["T1190"]
+    },
+    {
+      "id": "p05_no_waf_injection",
+      "phase": "exploitation",
+      "name": "Sin WAF -> pruebas de inyeccion",
+      "source_branch": "Weak websites / services -> explotar",
+      "when": {
+        "all": [
+          {"finding": "waf_detection", "vulnerable": false}
+        ]
+      },
+      "then": {
+        "run": ["xss_check", "sql_injection"],
+        "reasoning": {
+          "es": "Sin WAF aparente y con servicio web activo: probar XSS y SQLi (ramas de explotacion de aplicaciones debiles del mindmap).",
+          "en": "No apparent WAF and an active web service: test XSS and SQLi (the mindmap's weak-web-app exploitation branches)."
+        }
+      },
+      "attck": ["T1190", "T1059"]
+    },
+    {
+      "id": "p06_cms_deep",
+      "phase": "exploitation",
+      "name": "CMS detectado -> profundizar",
+      "source_branch": "Known vulnerabilities -> web application (CMS)",
+      "when": {
+        "all": [
+          {"finding": "cms_detection", "vulnerable": true}
+        ]
+      },
+      "then": {
+        "run": ["dir_bruteforce", "nikto_scan"],
+        "reasoning": {
+          "es": "CMS detectado: buscar directorios y complementos vulnerables conocidos (adaptacion de la rama de aplicaciones web del mindmap).",
+          "en": "CMS detected: look for known-vulnerable directories and plugins (adapted from the mindmap's web-app branch)."
+        }
+      },
+      "attck": ["T1190", "T1595.002"]
+    },
+    {
+      "id": "p07_php_lfi",
+      "phase": "exploitation",
+      "name": "Backend PHP -> probar LFI/RFI",
+      "source_branch": "Weak websites / services -> file inclusion",
+      "when": {
+        "all": [
+          {"finding": "cms_detection", "evidence_contains": ["php"]}
+        ]
+      },
+      "then": {
+        "run": ["lfi_rfi_check"],
+        "reasoning": {
+          "es": "Tecnologia PHP detectada: probar inclusión de archivos (LFI/RFI), rama de aplicaciones debiles del mindmap.",
+          "en": "PHP technology detected: test file inclusion (LFI/RFI), the mindmap's weak-web-app branch."
+        }
+      },
+      "attck": ["T1190", "T1083"]
+    },
+    {
+      "id": "p08_banner_disclosure",
+      "phase": "recon",
+      "name": "Banner del servidor expuesto",
+      "source_branch": "Enumeration -> information gathering",
+      "when": {
+        "all": [
+          {"finding": "server_banner", "vulnerable": true}
+        ]
+      },
+      "then": {
+        "observe": [
+          {
+            "es": "El servidor expone su banner/version: informacion util para seleccionar exploits (rama 'Enumeration' del mindmap).",
+            "en": "The server exposes its banner/version: useful intel for selecting exploits (the mindmap's 'Enumeration' branch)."
+          }
+        ],
+        "reasoning": {
+          "es": "El banner revela tecnologia y versiones: registrar como informacion de reconocimiento.",
+          "en": "The banner reveals technology and versions: record as reconnaissance intel."
+        }
+      },
+      "attck": ["T1592.002"]
+    },
+    {
+      "id": "p09_hardening_headers",
+      "phase": "post",
+      "name": "Cabeceras de seguridad ausentes",
+      "source_branch": "Weak websites / services -> misconfiguration",
+      "when": {
+        "any": [
+          {"finding": "clickjacking", "vulnerable": true},
+          {"finding": "hsts", "vulnerable": true},
+          {"finding": "cors", "vulnerable": true},
+          {"finding": "cookie_secure", "vulnerable": true}
+        ]
+      },
+      "then": {
+        "observe": [
+          {
+            "es": "Cabeceras de seguridad ausentes o mal configuradas (clickjacking/HSTS/CORS/cookies): endurecer la configuracion del servidor.",
+            "en": "Missing or misconfigured security headers (clickjacking/HSTS/CORS/cookies): harden server configuration."
+          }
+        ],
+        "reasoning": {
+          "es": "Se detectaron cabeceras ausentes: incluir hardening en el plan de remediacion.",
+          "en": "Missing headers detected: include hardening in the remediation plan."
+        }
+      },
+      "attck": ["T1595.002"]
+    },
+    {
+      "id": "p10_https_tls_review",
+      "phase": "recon",
+      "name": "HTTPS activo -> revision TLS",
+      "source_branch": "Enumeration -> services",
+      "when": {
+        "all": [
+          {"finding": "nmap_ports", "evidence_contains": ["443"]}
+        ]
+      },
+      "then": {
+        "observe": [
+          {
+            "es": "El servicio HTTPS esta presente: priorizar revision de TLS (protocolo, cifrados, certificados).",
+            "en": "HTTPS is present: prioritize TLS review (protocol, ciphers, certificates)."
+          }
+        ],
+        "reasoning": {
+          "es": "Servicio TLS detectado: registrar recomendacion de revision.",
+          "en": "TLS service detected: record review recommendation."
+        }
+      },
+      "attck": ["T1595.002"]
+    },
+    {
+      "id": "p11_http_methods",
+      "phase": "exploitation",
+      "name": "Metodos HTTP peligrosos",
+      "source_branch": "Weak websites / services -> misconfiguration",
+      "when": {
+        "all": [
+          {"finding": "http_methods", "vulnerable": true}
+        ]
+      },
+      "then": {
+        "observe": [
+          {
+            "es": "Metodos HTTP peligrosos habilitados (TRACE/PUT/DELETE): deshabilitarlos en el servidor web.",
+            "en": "Dangerous HTTP methods enabled (TRACE/PUT/DELETE): disable them on the web server."
+          }
+        ],
+        "reasoning": {
+          "es": "Metodos peligrosos detectados: registrar en observaciones y remediacion.",
+          "en": "Dangerous methods detected: record in observations and remediation."
+        }
+      },
+      "attck": ["T1190"]
+    }
+  ]
+}

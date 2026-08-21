@@ -1,0 +1,13 @@
+{
+  "_comment": "Configuración de SKADI. Copia este archivo como skadi_config.json (en el directorio de trabajo) o en ~/.config/skadi/config.json. Las variables de entorno SKADI_* y los flags de CLI tienen prioridad sobre este archivo.",
+  "ollama_url": "http://localhost:11434",
+  "ollama_model": "llama3.1",
+  "ollama_timeout": 180,
+  "threads": 5,
+  "output_dir": "output",
+  "report_format": "all",
+  "lang": "es",
+  "tool_timeout": 300,
+  "quiet": false,
+  "skip_ping": false
+}
