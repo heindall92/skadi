@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-#   _____ __ __ ___    ____  ____
-#  / ___// //_//   |  / __ \\/  _/
-#  \\__ \\/ ,<  / /| | / / / // /
-# ___/ / /| |/ ___ |/ /_/ // /
-#/____/_/ |_/_/  |_/_____/___/
+#      ██████╗ ██╗  ██╗  █████╗  ██████╗  ██╗
+#     ██╔════╝ ██║ ██╔╝ ██╔══██╗ ██╔══██╗ ██║
+#     ███████╗ █████╔╝  ███████║ ██║  ██║ ██║
+#     ╚════██║ ██╔═██╗  ██╔══██║ ██║  ██║ ██║
+#     ███████║ ██║  ██╗ ██║  ██║ ██████╔╝ ██║
+#     ╚══════╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═════╝  ╚═╝
 #
 # SKADI - Multi-Tool Web Vulnerability Scanner
 # Clon moderno de RapidScan + motor de IA (Ollama) + heurística AD (mindmap OCD)
@@ -26,21 +27,10 @@ from modules.logger import Logger
 from modules.scanner import Scanner
 from modules.reporter import Reporter
 from modules.ai_agent import AIAgent
+from modules.banner import print_skadi_banner
 
 SUBCOMMANDS = ('scan', 'list-checks', 'version')
 
-BANNER = f"""
-{Colors.BOLD}{Colors.CYAN}
-   _____ __ __ ___    ____  ____
-  / ___// //_//   |  / __ \\/  _/
-  \\__ \\/ ,<  / /| | / / / // /
- ___/ / /| |/ ___ |/ /_/ // /
-/____/_/ |_/_/  |_/_____/___/
-{Colors.ENDC}
-{Colors.YELLOW}SKADI v{VERSION} - Multi-Tool Web Vulnerability Scanner{Colors.ENDC}
-{Colors.DARKGREY}Inspirado en RapidScan | Motor IA: Ollama | Heurística: mindmap AD (OCD){Colors.ENDC}
-{Colors.DARKGREY}Uso autorizado exclusivamente sobre sistemas propios o con permiso{Colors.ENDC}
-"""
 
 
 def _on_sigint(sig, frame):
@@ -173,7 +163,7 @@ def main(argv=None):
     if cfg.sources and not args.quiet:
         log.debug(f"Config: {cfg.path} (fuentes: {', '.join(cfg.sources)})")
 
-    print(BANNER)
+    print_skadi_banner(version=VERSION, quiet=args.quiet)
 
     target = args.target.lower().strip()
     if not target:
