@@ -1,0 +1,10 @@
+# Runtime — each dependency is used by a specific module.
+typer>=0.12.0          # CLI commands and options
+rich>=13.7.0           # professional terminal output
+pydantic>=2.6.0        # typed models and validation
+pydantic-settings>=2.2.0  # environment-based configuration
+packaging>=24.0        # PEP 440 version comparison (never compare versions as strings)
+requests>=2.31.0       # NVD HTTP client with timeouts
+
+# Development
+pytest>=8.0.0

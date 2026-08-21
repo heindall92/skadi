@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "updated": "2026-08-21",
+  "comment": "Local offline database. Real CVE rows were copied from NVD/OSV on 2026-08-21. Records with example=true are fixtures and are ignored during scans.",
+  "vulnerabilities": [
+    {
+      "id": "TEST-CVE-0001",
+      "package": "skadi-demo-vulnerable",
+      "ecosystem": "PyPI",
+      "affected_versions": [">=1.0.0,<2.0.0"],
+      "fixed_version": "2.0.0",
+      "cvss_score": 9.8,
+      "severity": "CRITICAL",
+      "description": "Synthetic test record. Not a real CVE.",
+      "references": ["https://example.invalid/TEST-CVE-0001"],
+      "published": "2024-01-01",
+      "modified": "2024-01-15",
+      "example": true,
+      "source": "local-db"
+    },
+    {
+      "id": "TEST-CVE-0002",
+      "package": "skadi-demo-vulnerable",
+      "ecosystem": "PyPI",
+      "affected_versions": [">=1.5.0,<1.5.4"],
+      "fixed_version": "1.5.4",
+      "cvss_score": 5.3,
+      "severity": "MEDIUM",
+      "description": "Synthetic test record for overlapping ranges. Not a real CVE.",
+      "references": ["https://example.invalid/TEST-CVE-0002"],
+      "published": "2024-06-01",
+      "modified": "2024-06-01",
+      "example": true,
+      "source": "local-db"
+    },
+    {
+      "id": "CVE-2024-37891",
+      "package": "urllib3",
+      "ecosystem": "PyPI",
+      "affected_versions": [">=0,<1.26.19"],
+      "fixed_version": "1.26.19",
+      "cvss_score": 4.4,
+      "severity": "MEDIUM",
+      "description": "urllib3 is a user-friendly HTTP client library for Python. When using urllib3's proxy support with ProxyManager, the Proxy-Authorization request header isn't stripped during cross-origin redirects.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-37891",
+        "https://github.com/urllib3/urllib3/security/advisories/GHSA-34jh-p97f-mpxf"
+      ],
+      "published": "2024-06-17",
+      "modified": "2024-06-17",
+      "example": false,
+      "source": "nvd"
+    },
+    {
+      "id": "CVE-2023-45803",
+      "package": "urllib3",
+      "ecosystem": "PyPI",
+      "affected_versions": [">=2.0.0,<2.0.7"],
+      "fixed_version": "2.0.7",
+      "cvss_score": 4.2,
+      "severity": "MEDIUM",
+      "description": "urllib3 previously wouldn't remove the HTTP request body when a 303 redirect changed the request method from POST to GET.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-45803",
+        "https://github.com/urllib3/urllib3/security/advisories/GHSA-g4mx-q9vg-27p4"
+      ],
+      "published": "2023-10-17",
+      "modified": "2023-10-17",
+      "example": false,
+      "source": "nvd"
+    },
+    {
+      "id": "CVE-2023-32681",
+      "package": "requests",
+      "ecosystem": "PyPI",
+      "affected_versions": [">=2.3.0,<2.31.0"],
+      "fixed_version": "2.31.0",
+      "cvss_score": 6.1,
+      "severity": "MEDIUM",
+      "description": "Since Requests 2.3.0, Requests has been leaking Proxy-Authorization headers to destination servers when redirected.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-32681",
+        "https://github.com/psf/requests/releases/tag/v2.31.0"
+      ],
+      "published": "2023-05-26",
+      "modified": "2023-05-26",
+      "example": false,
+      "source": "nvd"
+    },
+    {
+      "id": "CVE-2024-35195",
+      "package": "requests",
+      "ecosystem": "PyPI",
+      "affected_versions": ["<2.32.0"],
+      "fixed_version": "2.32.0",
+      "cvss_score": 5.6,
+      "severity": "MEDIUM",
+      "description": "Prior to 2.32.0, when making requests through a Requests Session, if the first request is made with verify=False, all subsequent requests to the same host will ignore certificate verification.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-35195",
+        "https://github.com/psf/requests/pull/6655"
+      ],
+      "published": "2024-05-20",
+      "modified": "2024-05-20",
+      "example": false,
+      "source": "nvd"
+    },
+    {
+      "id": "CVE-2022-40897",
+      "package": "setuptools",
+      "ecosystem": "PyPI",
+      "affected_versions": ["<65.5.1"],
+      "fixed_version": "65.5.1",
+      "cvss_score": 5.9,
+      "severity": "MEDIUM",
+      "description": "setuptools before 65.5.1 allows remote attackers to cause a denial of service via HTML in a package index page (Regular Expression Denial of Service in package_index).",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-40897"
+      ],
+      "published": "2022-12-23",
+      "modified": "2022-12-23",
+      "example": false,
+      "source": "nvd"
+    }
+  ]
+}
